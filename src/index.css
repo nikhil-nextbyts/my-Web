@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-text: var(--text);
+  --color-navbar-background: var(--navbar-background);
+}
+
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  --background: #fffcf2;
+  --text: #000000;
+  --navbar-background: #ffffff;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.body-div {
+  width: 100vw;
+  height: 100vh;
+}
+
+.dark {
+  --background: #03071e;
+  --text: #ffffff;
+  --navbar-background: #03071e;
+}
+
+
