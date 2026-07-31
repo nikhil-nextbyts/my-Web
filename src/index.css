@@ -29,7 +29,7 @@ body {
 }
 
 .dark {
-  --background: #03071e;
+  --background: #000000;
   --text: #ffffff;
   --navbar-background: #03071e;
 }

@@ -1,24 +1,46 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import "../style/navbar.css";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   const navLinks = [
     { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
     { name: "Dashboard", href: "#dashboard" },
     { name: "Projects", href: "#projects" },
-    { name: "Guest Book", href: "#guest" },
+    { name: "GuestBook", href: "#guest" },
   ];
 
   return (
     <header className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-full px-4 ">
-      <nav className="mx-auto max-w-xl rounded bg-navbar-background text-black dark:text-white border backdrop-blur-md shadow-lg">
-        <div className="flex items-center justify-between px-6 py-2">
-
-
+      <nav className="mx-auto max-w-xl rounded bg-navbar-background/80 text-black dark:text-white border backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,.15)]">
+        <div className="flex md:justify-between items-center px-6 py-2">
           {/* Desktop Menu */}
           <ul className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
