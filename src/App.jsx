@@ -1,7 +1,15 @@
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import Home from "./pages/Home";
 import "./App.css";
+import { Routes, Route } from "react-router-dom";
+
+import { Navbar, Footer } from "./components/exportComponents";
+import {
+  Home,
+  About,
+  NotFound,
+  Dashboard,
+  ProjectPage,
+  GuestBook,
+} from "./pages/exportPages";
 
 function App() {
   return (
@@ -10,7 +18,15 @@ function App() {
         <Navbar />
 
         <main className="flex-1 w-full max-w-6xl mx-auto px-6">
-          <Home />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/projects" element={<ProjectPage />} />
+            <Route path="/guest" element={<GuestBook />} />
+
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </main>
 
         <Footer />
@@ -20,4 +36,3 @@ function App() {
 }
 
 export default App;
-  

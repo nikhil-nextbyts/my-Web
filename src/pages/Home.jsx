@@ -1,12 +1,16 @@
 // eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 import { useState } from "react";
-import HeroImage from "../components/HeroImage";
-import Skills from "../components/Skills.jsx";
-import ProjectCard from "../components/ProjectCard.jsx";
+
+import {
+  HeroImage,
+  Skills,
+  ProjectCard,
+  Terminal,
+} from "../components/exportComponents.js";
+
 import { projects } from "../context/projects.js";
 import ProjectModal from "../context/ProjectModal.jsx";
-import Terminal from "../components/Terminal.jsx";
 
 function Home() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -38,8 +42,6 @@ function Home() {
         </div>
       </motion.section>
 
-      {/* skills */}
-
       <motion.section
         id="skills"
         className="py-6"
@@ -51,8 +53,6 @@ function Home() {
         <h2 className="text-start text-3xl mb-4">Skills</h2>
         <Skills />
       </motion.section>
-
-      {/* projects */}
 
       <motion.section
         id="projects"
@@ -84,14 +84,11 @@ function Home() {
             </motion.div>
           ))}
         </div>
-        {/* Project Modal */}
         <ProjectModal
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
         />
       </motion.section>
-
-      {/* terminal */}
 
       <Terminal />
     </div>

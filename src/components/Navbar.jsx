@@ -1,6 +1,7 @@
+import "../style/navbar.css";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import "../style/navbar.css";
+import { NavLink } from "react-router-dom";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -30,11 +31,11 @@ function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Dashboard", href: "#dashboard" },
-    { name: "Projects", href: "#projects" },
-    { name: "GuestBook", href: "#guest" },
+    { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "Dashboard", href: "/dashboard" },
+    { name: "Projects", href: "/projects" },
+    { name: "GuestBook", href: "/guest" },
   ];
 
   return (
@@ -45,12 +46,12 @@ function Navbar() {
           <ul className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <li key={link.name}>
-                <a
-                  href={link.href}
+                <NavLink
+                  to={link.href}
                   className="text-gray-800 dark:text-white transition hover:text-text"
                 >
                   {link.name}
-                </a>
+                </NavLink>
               </li>
             ))}
 
@@ -83,24 +84,25 @@ function Navbar() {
           <ul className="flex flex-col gap-5 px-6 pb-6">
             {navLinks.map((link) => (
               <li key={link.name}>
-                <a
-                  href={link.href}
+                <NavLink
+                  to={link.href}
                   onClick={() => setIsOpen(false)}
                   className="block text-gray-300 transition hover:text-white"
                 >
                   {link.name}
-                </a>
+                </NavLink>
               </li>
             ))}
 
             <li>
-              <a
+              <NavLink
+                to="#contact"
                 href="#contact"
                 onClick={() => setIsOpen(false)}
                 className="inline-block rounded-md bg-text px-4 py-2 text-center font-medium text-black transition hover:bg-gray-200"
               >
                 Contact
-              </a>
+              </NavLink>
             </li>
           </ul>
         </div>
