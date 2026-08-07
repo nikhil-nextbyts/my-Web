@@ -9,6 +9,7 @@ import {
   Dashboard,
   ProjectPage,
   GuestBook,
+  ProjectDetail,
 } from "./pages/exportPages";
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/projects" element={<ProjectPage />} />
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="/guest" element={<GuestBook />} />
 
             <Route path="*" element={<NotFound />} />

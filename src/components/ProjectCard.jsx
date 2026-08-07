@@ -5,7 +5,7 @@ function ProjectCard({
   description,
   image,
   category,
-  technologies,
+  stack,
   liveUrl,
   githubUrl,
   onReadMore,
@@ -13,7 +13,7 @@ function ProjectCard({
   return (
     <div
       onClick={onReadMore}
-      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-outline-variant bg-black text-white transition-all duration-500 hover:-translate-y-2 hover:border-primary-fixed/40 hover:shadow-[0_0_30px_rgba(0,255,255,0.15)] dark:glass-card"
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-outline-variant bg-black/5 dark:bg-white/5 text-text transition-all duration-500 hover:-translate-y-2 hover:border-primary-fixed/40 hover:shadow-[0_0_30px_rgba(0,255,255,0.15)] dark:glass-card"
     >
       {/* Image */}
       <div className="relative h-56 overflow-hidden">
@@ -44,9 +44,9 @@ function ProjectCard({
           {description}
         </p>
 
-        {/* Technologies */}
+        {/* stack */}
         <div className="mt-5 flex flex-wrap gap-2">
-          {technologies.slice(0, 3).map((tech) => (
+          {stack?.slice(0, 3).map((tech) => (
             <span
               key={tech}
               className="rounded-full border border-primary-fixed/20 bg-primary-fixed/5 px-3 py-1 text-xs text-primary-fixed transition-all duration-300 hover:scale-105 hover:bg-primary-fixed/15"
@@ -55,9 +55,9 @@ function ProjectCard({
             </span>
           ))}
 
-          {technologies.length > 3 && (
+          {stack?.length > 3 && (
             <span className="rounded-full border border-primary-fixed/20 px-3 py-1 text-xs text-primary-fixed">
-              +{technologies.length - 3}
+              +{stack.length - 3}
             </span>
           )}
         </div>

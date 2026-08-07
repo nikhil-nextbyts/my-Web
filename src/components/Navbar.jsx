@@ -77,7 +77,7 @@ function Navbar() {
 
         {/* Mobile Menu */}
         <div
-          className={`overflow-hidden transition-all duration-300 md:hidden ${
+          className={`overflow-hidden transition-all duration-300 md:hidde ${
             isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
           }`}
         >
@@ -87,7 +87,7 @@ function Navbar() {
                 <NavLink
                   to={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="block text-gray-300 transition hover:text-white"
+                  className="block text-gray-900 dark:text-text"
                 >
                   {link.name}
                 </NavLink>
@@ -99,7 +99,7 @@ function Navbar() {
                 to="#contact"
                 href="#contact"
                 onClick={() => setIsOpen(false)}
-                className="inline-block rounded-md bg-text px-4 py-2 text-center font-medium text-black transition hover:bg-gray-200"
+                className="inline-block rounded-md bg-green-400 px-4 py-2 text-center font-medium text-black transition hover:bg-gray-200"
               >
                 Contact
               </NavLink>

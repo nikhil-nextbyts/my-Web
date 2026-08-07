@@ -1,6 +1,6 @@
 // eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { Link } from "react-router-dom";
 
 import {
   HeroImage,
@@ -9,11 +9,9 @@ import {
   Terminal,
 } from "../components/exportComponents.js";
 
-import { projects } from "../context/projects.js";
-import ProjectModal from "../context/ProjectModal.jsx";
+import { projects } from "../data/projectsData.js";
 
 function Home() {
-  const [selectedProject, setSelectedProject] = useState(null);
 
   return (
     <div>
@@ -64,35 +62,56 @@ function Home() {
       >
         <h2 className="text-start mb-6 text-3xl">Featured Projects</h2>
 
-        <div className="grid items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              className="h-full"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.15,
-              }}
-              viewport={{ once: true }}
-            >
-              <ProjectCard
-                {...project}
-                onReadMore={() => setSelectedProject(project)}
-              />
-            </motion.div>
-          ))}
-        </div>
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
+        <ul className="">
+          <li className="flex gap-6">
+            {projects.map((project) => (
+              <Link
+                to={`/projects/${project.slug}`}
+                className=" py-1 rounded-md hover:bg-white/5 hover:-translate-y-2 hover:shadow-xl transition-all"
+              >
+                <motion.div
+                  className="shadow-md shadow-black/20 rounded-md py-6 px-2 text-start"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6 }}
+                  viewport={{ once: true }}
+                >
+                  <div className="relative h-56 overflow-hidden mb-2">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  </div>
+                  <h3 className="font-semibold text-lg">{project.title}</h3>
+                  <p className="mt-2 text-sm text-gray-500">
+                    {project.description}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-xs bg-black/5 dark:bg-white/10 px-2 py-1 rounded-md text-gray-500"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              </Link>
+            ))}
+          </li>
+        </ul>
       </motion.section>
 
       <Terminal />
     </div>
   );
 }
+
+
 
 export default Home;

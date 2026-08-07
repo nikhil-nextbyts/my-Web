@@ -7,14 +7,20 @@ import {
   Mail,
 } from "lucide-react";
 import picture from "../assets/my_photo.png";
+import {motion} from "framer-motion";
 
 export default function About() {
   return (
-    <section
+    <motion.section
       id="about"
       className="min-h-screen bg-background text-text flex items-center px-6 py-20"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <motion.div
+        className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
+        initial={{ opacity: 0, x: -40 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.7 }}
+      >
         <div className="text-start">
           <h3 className="text-3xl md:text-5xl uppercase leading-tight">
             Hi,
@@ -47,7 +53,7 @@ export default function About() {
           {/* CTA Buttons */}
           <div className="mt-10 flex flex-wrap gap-4">
             <a
-              href="../public/nikhil_V3.0 .pdf"
+              href="../public/nikhil_V3.0.pdf"
               download
               className="flex items-center gap-2 rounded-lg bg-black dark:bg-white text-white dark:text-black px-6 py-3 font-medium transition hover:bg-neutral-800 dark:hover:bg-neutral-200"
             >
@@ -114,16 +120,18 @@ export default function About() {
           </div>
         </div>
 
-        <div className="flex justify-center">
+        <div className="flex justify-center ">
           <div className="relative">
-            <img
+            <motion.img
               src={picture}
               alt="Portrait of Nikhil Saini"
-              className="w-full max-w-sm rounded-3xl object-cover shadow-2xl mb-20"
+              className="w-full max-w-sm rounded-md object-cover shadow-2xl shadow-blue-500/40 mb-20"
+              whileHover={{ rotate: 6 }}
+              transition={{ type: "spring", stiffness: 300, damping: 15 }}
             />
           </div>
         </div>
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 }
