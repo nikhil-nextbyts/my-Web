@@ -5,6 +5,7 @@ import {Dashboard} from "./Dashboard";
 import ProjectPage from "./ProjectPage";
 import GuestBook from "./GuestBook";
 import ProjectDetail from "./ProjectDetail";
+import Contact from "./Contact";
 
 export {
   Home,
@@ -14,4 +15,5 @@ export {
   ProjectPage,
   GuestBook,
   ProjectDetail,
+  Contact
 };
