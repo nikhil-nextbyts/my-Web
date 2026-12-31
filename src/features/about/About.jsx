@@ -6,8 +6,9 @@ import {
   Download,
   Mail,
 } from "lucide-react";
-import picture from "../assets/my_photo.png";
+import picture from "../../assets/my_photo.png";
 import {motion} from "framer-motion";
+import { Link } from "react-router-dom";
 
 export default function About() {
   return (
@@ -27,7 +28,7 @@ export default function About() {
             <br />I am
           </h3>
 
-          <h1 className="mt-2 text-5xl md:text-7xl font-black uppercase tracking-tight">
+          <h1 className="mt-2 text-5xl md:text-7xl font-black uppercase tracking-tight ">
             Nikhil Saini
           </h1>
 
@@ -61,13 +62,13 @@ export default function About() {
               Resume
             </a>
 
-            <a
-              href="#contact"
+            <Link
+                to={"/contact"}
               className="flex items-center gap-2 rounded-lg border border-black dark:border-white px-6 py-3 font-medium transition hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black"
             >
               <Mail size={18} />
               Contact Me
-            </a>
+            </Link>
           </div>
 
           {/* Social Links */}

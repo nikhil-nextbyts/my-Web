@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { Search } from "lucide-react";
 import { Link } from "react-router-dom";
-import { projectData as PROJECTS } from "../data/projectsData";
+import { projectData as PROJECTS } from "@shared/data/projectsData.js";
 import { motion } from "framer-motion";
 
 const headData = [
@@ -64,7 +64,7 @@ function ProjectPage({ projects = PROJECTS }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
-          <h1 className="text-3xl">Projects</h1>
+          <h1 className="text-3xl font-mono">Projects</h1>
           <p className="mt-4 text-gray-800 dark:text-gray-400">
             Here are some of the projects I've worked on. Each project
             represents a unique challenge and learning experience.

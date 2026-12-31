@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import "../style/music.css";
+import "@shared/style/music.css";
 
 const LASTFM_USER = "cybermanmtr";
 const LASTFM_API_KEY = import.meta.env.VITE_LASTFM_API_KEY; // will be visible in the browser bundle

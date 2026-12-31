@@ -1,6 +1,6 @@
 
-import image from "../assets/collage-gallery.png";
-import cinatrack from "../assets/cinetrack.png";
+import image from "../../assets/collage-gallery.png";
+import cinatrack from "../../assets/cinetrack.png";
 
 //https://329zmtlr-5173.inc1.devtunnels.ms/
 

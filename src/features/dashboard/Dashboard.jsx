@@ -1,7 +1,7 @@
 import { Clock, TrendingUp, Flame } from "lucide-react";
 import React from 'react';
-import { useWakaTime } from "../hooks/useWakaTime.js";
-import GithubContributions from "../components/Githubcontributions.jsx";
+import { useWakaTime } from "./hooks/useWakaTime.js";
+import GithubContributions from "./components/Githubcontributions.jsx";
 import { motion } from "framer-motion";
 
 const WAKATIME_API_KEY = import.meta.env.VITE_WAKATIME_API_KEY;

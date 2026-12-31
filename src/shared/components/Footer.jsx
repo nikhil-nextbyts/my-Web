@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Mail, Github, Linkedin, Twitter, Smile, MapPin } from "lucide-react";
 
-import flowers from "../assets/flowers.png";
-import ThemeToggle from "../components/Theame";
-import NowPlaying from "../context/spotify";
+import flowers from "../../assets/flowers.png";
+import ThemeToggle from "./Theme";
+import NowPlaying from "../context/SpotifyContext";
 
 function Footer() {
   const baseURL = import.meta.env.VITE_WEATHER_URL;

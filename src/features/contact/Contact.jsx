@@ -17,6 +17,7 @@
 //     VITE_EMAILJS_PUBLIC_KEY=...
 
 import { useState } from "react";
+import {motion} from "framer-motion";
 // import emailjs from "@emailjs/browser";
 import {
   Mail,
@@ -93,9 +94,14 @@ function Contact() {
   }
 
   return (
-    <section className="min-h-screen bg-background text-text px-6 py-24 text-start">
+    <motion.section
+      className="min-h-screen bg-background text-text px-6 py-24 text-start"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+    >
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-3xl font-semibold">Get in touch</h1>
+        <h1 className="text-3xl font-semibold font-mono">Get in touch</h1>
         <p className="mt-4 text-gray-600 dark:text-gray-400">
           Have a project in mind, an opportunity, or just want to say hi? Send a
           message and I'll get back to you.
@@ -181,7 +187,7 @@ function Contact() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="inline-flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-400 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-medium px-5 py-2.5 rounded-md transition-colors"
+            className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-800 dark:bg-blue-500 dark:hover:bg-blue-400 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-medium px-5 py-2.5 rounded-md transition-colors"
           >
             {status === "sending" ? (
               <>
@@ -207,7 +213,7 @@ function Contact() {
         </form>
 
         <div className="mt-12 pt-8 border-t border-gray-500/10">
-          <h2 className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+          <h2 className="text-md text-gray-600 dark:text-gray-400 mb-4">
             Or find me directly
           </h2>
           <div className="flex gap-4">
@@ -233,7 +239,7 @@ function Contact() {
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
 

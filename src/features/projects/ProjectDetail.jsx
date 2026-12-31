@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ExternalLink, Github, Calendar, Clock } from "lucide-react";
-import { getProjectBySlug, estimateReadTime } from "../data/projectsData.js";
+import { getProjectBySlug, estimateReadTime } from "@shared/data/projectsData.js";
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString("en-US", {

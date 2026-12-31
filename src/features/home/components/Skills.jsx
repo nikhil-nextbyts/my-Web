@@ -1,5 +1,5 @@
 import React from "react";
-import "../style/music.css";
+import "@shared/style/music.css";
 
 const skills = [
   "REACT",

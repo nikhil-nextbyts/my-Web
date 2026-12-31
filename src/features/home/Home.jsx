@@ -2,17 +2,12 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
-import {
-  HeroImage,
-  Skills,
-  ProjectCard,
-  Terminal,
-} from "../components/exportComponents.js";
-
-import { projects } from "../data/projectsData.js";
+import HeroImage from "./components/HeroImage";
+import Skills from "./components/Skills";
+import { projects } from "@shared/data/projectsData.js";
+import Terminal from "@/shared/components/Terminal";
 
 function Home() {
-
   return (
     <div>
       <motion.section
@@ -48,7 +43,7 @@ function Home() {
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
       >
-        <h2 className="text-start text-3xl mb-4">Skills</h2>
+        <h2 className="text-start text-3xl mb-4 font-mono">Skills</h2>
         <Skills />
       </motion.section>
 
@@ -60,7 +55,9 @@ function Home() {
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
       >
-        <h2 className="text-start mb-6 text-3xl">Featured Projects</h2>
+        <h2 className="text-start mb-6 text-3xl font-mono">
+          Featured Projects
+        </h2>
 
         <ul className="">
           <li className="flex gap-6">
@@ -111,7 +108,5 @@ function Home() {
     </div>
   );
 }
-
-
 
 export default Home;

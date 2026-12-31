@@ -1,4 +1,4 @@
-import { useTheme } from "../context/ThemeContext";
+import { useTheme } from "../context/Themecontext";
 import { Sun, Moon, Monitor } from "lucide-react";
 
 export default function ThemeToggle() {

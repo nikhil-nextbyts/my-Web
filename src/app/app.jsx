@@ -1,17 +1,18 @@
-import "./App.css";
-import { Routes, Route } from "react-router-dom";
+import "../App.css";
 
-import { Navbar, Footer } from "./components/exportComponents";
-import {
-  Home,
-  About,
-  NotFound,
-  Dashboard,
-  ProjectPage,
-  GuestBook,
-  ProjectDetail,
-  Contact
-} from "./pages/exportPages";
+import { Routes, Route } from "react-router-dom";
+import  Navbar  from "@shared/components/Navbar.jsx";
+import Footer from "@/shared/components/Footer";
+
+import Home from "@features/home/Home";
+import About from "@/features/about/About";
+import { Dashboard } from "@/features/dashboard/Dashboard";
+import ProjectPage from "@/features/projects/ProjectPage";
+import ProjectDetail from "@/features/projects/ProjectDetail";
+import GuestBook from "@/features/guestbook/GuestBook";
+import Contact from "@/features/contact/Contact";
+import NotFound from "@/features/not-found/NotFound";
+
 
 function App() {
   return (

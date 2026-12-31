@@ -1,5 +1,5 @@
-import illustration from "../assets/photo_illustration.png";
-import profile from "../assets/profile.png";
+import illustration from "../../../assets/photo_illustration.png";
+import profile from "../../../assets/profile.png";
 import { useState } from "react";
 
 function HeroImage() {

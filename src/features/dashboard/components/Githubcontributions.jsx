@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useGithubContributions } from "../hooks/useGithubContributions";
+import { useGithubContributions } from "../hooks/useGithubContributions.js";
 
 const GITHUB_USERNAME = "nikhil-nextbyts";
 
