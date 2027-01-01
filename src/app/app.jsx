@@ -12,7 +12,6 @@ import ProjectDetail from "@/features/projects/ProjectDetail";
 import GuestBook from "@/features/guestbook/GuestBook";
 import Contact from "@/features/contact/Contact";
 import NotFound from "@/features/not-found/NotFound";
-import Callback from "@/shared/context/Callback";
 
 
 
@@ -31,7 +30,6 @@ function App() {
             <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="/guest" element={<GuestBook />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/callback" element={<Callback />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react";
 // eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
-import { loginWithSpotify } from "../data/spotify";
-import { getCurrentlyPlaying } from "../data/spotifyPlayer";
 import "@shared/style/music.css";
 
 function NowPlaying() {
@@ -15,30 +13,25 @@ function NowPlaying() {
 
     const fetchTrack = async () => {
       try {
-        const currentTrack = await getCurrentlyPlaying();
+        const response = await fetch("/api/now-playing");
+        if (!response.ok) throw new Error("Request failed");
+        const { track: currentTrack } = await response.json();
 
         if (!active) return;
 
         setTrack(currentTrack);
-        setStatus(
-          !currentTrack
-            ? "idle"
-            : currentTrack.isPlaying
-              ? "playing"
-              : "lastPlayed",
-        );
-      } catch (error) {
+        setStatus("ready");
+      } catch {
         if (!active) return;
 
-        setStatus(
-          error.message === "Spotify login required" ? "unauthorized" : "error",
-        );
+        // Keep showing the previous song if one refresh fails
+        setStatus((previous) => (previous === "ready" ? previous : "error"));
       }
     };
 
     fetchTrack();
 
-    intervalId = setInterval(fetchTrack, 15000);
+    intervalId = setInterval(fetchTrack, 30000);
 
     return () => {
       active = false;
@@ -50,18 +43,13 @@ function NowPlaying() {
     return <div className="now-playing skeleton" />;
   }
 
-  if (status === "unauthorized") {
-    return <button onClick={loginWithSpotify}>Connect Spotify</button>;
-  }
-
-  if (status === "error") {
-    return <p>Unable to fetch Spotify playback.</p>;
-  }
+  // Visitors don't need to see an error box
+  if (status === "error") return null;
 
   if (!track) {
     return (
       <div className="now-playing">
-        <p>🎵 Not listening to anything right now</p>
+        <p>🎵 No recent songs</p>
       </div>
     );
   }
