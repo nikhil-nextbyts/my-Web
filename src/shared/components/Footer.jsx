@@ -3,7 +3,7 @@ import { Mail, Github, Linkedin, Twitter, Smile, MapPin } from "lucide-react";
 
 import flowers from "../../assets/flowers.png";
 import ThemeToggle from "./Theme";
-import NowPlaying from "../context/Callback";
+import NowPlaying from "./NowPlaying";
 
 function Footer() {
   const baseURL = import.meta.env.VITE_WEATHER_URL;
@@ -85,7 +85,6 @@ function Footer() {
       </div>
 
       <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-
         <div className="space-y-4 text-start">
           <h2 className="text-2xl font-bold">Nikhil Saini</h2>
 
@@ -95,7 +94,6 @@ function Footer() {
           </p>
 
           <div className="flex gap-4">
-            // eslint-disable-next-line no-unused-vars
             {socialLinks.map(({ icon: Icon, href, label }) => (
               <a
                 key={label}

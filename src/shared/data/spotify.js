@@ -1,7 +1,10 @@
 const CLIENT_ID = import.meta.env.VITE_SPOTIFY_CLIENT_ID;
 const REDIRECT_URI = import.meta.env.VITE_SPOTIFY_REDIRECT_URI;
 
-const SCOPES = ["user-read-currently-playing"];
+const SCOPES = [
+  "user-read-currently-playing",
+  "user-read-recently-played"
+];
 
 const generateRandomString = (length) => {
   const possible =
@@ -44,6 +47,7 @@ export const loginWithSpotify = async () => {
     scope: SCOPES.join(" "),
     state,
   });
+  console.log("Redirecting to Spotify authorization URL:", params.toString());
 
   window.location.href = `https://accounts.spotify.com/authorize?${params.toString()}`;
 };

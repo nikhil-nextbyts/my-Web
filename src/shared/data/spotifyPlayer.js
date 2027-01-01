@@ -48,21 +48,25 @@ export const getSpotifyAccessToken = async () => {
   return data.access_token;
 };
 
+const getTrackDetails = (track) => ({
+  name: track.name,
+  artist: track.artists.map((artist) => artist.name).join(", "),
+  album: track.album.name,
+  image: track.album.images?.[0]?.url || null,
+  url: track.external_urls?.spotify,
+});
+
 export const getCurrentlyPlaying = async () => {
   const token = await getSpotifyAccessToken();
 
+  const headers = {
+    Authorization: `Bearer ${token}`,
+  };
+
   const response = await fetch(
     "https://api.spotify.com/v1/me/player/currently-playing",
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    },
+    { headers },
   );
-
-  if (response.status === 204) {
-    return null;
-  }
 
   if (response.status === 401) {
     sessionStorage.removeItem("spotify_access_token");
@@ -70,24 +74,53 @@ export const getCurrentlyPlaying = async () => {
     throw new Error("Spotify session expired. Please log in again.");
   }
 
+  if (!response.ok && response.status !== 204) {
+    throw new Error(`Spotify API error: ${response.status}`);
+  }
+
   if (!response.ok) {
     throw new Error(`Spotify API error: ${response.status}`);
   }
 
-  const data = await response.json();
+  if (response.status === 200) {
+    const data = await response.json();
 
-  if (!data.item || data.currently_playing_type !== "track") {
-    return null;
+    if (
+      data.item &&
+      data.currently_playing_type === "track" &&
+      data.is_playing
+    ) {
+      return {
+        ...getTrackDetails(data.item),
+        isPlaying: true,
+      };
+    }
   }
 
-  return {
-    name: data.item.name,
-    artist: data.item.artists.map((artist) => artist.name).join(", "),
-    album: data.item.album.name,
-    image: data.item.album.images?.[0]?.url || null,
-    url: data.item.external_urls?.spotify,
-    isPlaying: data.is_playing,
-    progress: data.progress_ms,
-    duration: data.item.duration_ms,
-  };
-};
+  // No active playback: get the most recently played song
+  const recentResponse = await fetch(
+    "https://api.spotify.com/v1/me/player/recently-played?limit=1",
+    { headers },
+  );
+
+   if (recentResponse.status === 401) {
+     sessionStorage.removeItem("spotify_access_token");
+     sessionStorage.removeItem("spotify_expires_at");
+     throw new Error("Spotify session expired. Please log in again.");
+   }
+
+   if (!recentResponse.ok) {
+     throw new Error(`Recent tracks API error: ${recentResponse.status}`);
+   }
+
+   const recentData = await recentResponse.json();
+   const lastPlayed = recentData.items?.[0];
+
+   if (!lastPlayed) return null;
+  
+    return {
+      ...getTrackDetails(lastPlayed.track),
+      isPlaying: false,
+      playedAt: lastPlayed.played_at,
+    };
+};;

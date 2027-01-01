@@ -20,7 +20,13 @@ function NowPlaying() {
         if (!active) return;
 
         setTrack(currentTrack);
-        setStatus(currentTrack ? "playing" : "idle");
+        setStatus(
+          !currentTrack
+            ? "idle"
+            : currentTrack.isPlaying
+              ? "playing"
+              : "lastPlayed",
+        );
       } catch (error) {
         if (!active) return;
 
@@ -76,7 +82,7 @@ function NowPlaying() {
 
       <div className="flex flex-col min-w-0">
         <p className="text-[11px] uppercase tracking-wide text-text font-medium">
-          {track.isPlaying ? "🎧 Now playing" : "⏸ Paused"}
+          {track.isPlaying ? "🎧 Now Playing" : "🕘 Last Played"}
         </p>
 
         <p className="text-sm font-semibold text-text truncate">{track.name}</p>
